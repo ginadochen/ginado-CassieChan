@@ -1,0 +1,55 @@
+# 本地参考资料、日志与 ACME 证书私钥（严禁入库）
+.local/
+
+# 真实配置与密钥（仅提交模板，如 local_config.example.h、s.yaml）
+config.json
+config.*.json
+local_config.h
+*.secret
+.env
+.env.*
+s.local.yaml
+.local-store/
+src/cloud-aliyun/*.zip
+
+# ESP-IDF 构建产物
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+*.bin
+*.elf
+*.map
+
+# Node.js
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+*.tmp
+
+# 本地生成的实车录音采样包（由 tools/pack_engine_samples.py & build_*_bank.py 提取，不入库）
+src/exhaust-bt-node/main/engine_samples_real.h
+src/exhaust-bt-node/main/ferrari812_bank.h
+src/exhaust-bt-node/main/gt3_bank.h
+src/exhaust-bt-node/main/amgv8_bank.h
+src/exhaust-bt-node/main/golfr_bank.h
+src/car-firmware/main/web/exhaust_samples.js
+src/car-firmware/main/web/ferrari812_bank.js
+src/car-firmware/main/web/gt3_bank.js
+src/car-firmware/main/web/amgv8_bank.js
+src/car-firmware/main/web/golfr_bank.js

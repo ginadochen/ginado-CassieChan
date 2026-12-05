@@ -1,0 +1,7 @@
+# ESP-IDF Partition Table for StackChan K151 (16MB Flash)
+# Expanded factory app partition to 7.875MB to host all four 24-bit 44.1kHz Stereo FLAC banks
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x20000,  0x7E0000,
+model,    data, spiffs,  0x800000, 0x600000,

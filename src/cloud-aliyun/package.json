@@ -1,0 +1,17 @@
+{
+  "name": "xiaoge-cloud-aliyun",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "陈小歌车载知乎大脑 · 阿里云函数计算 FC 3.0（香港）+ OSS + 火山引擎语音识别/合成",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/smoke.test.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "sync-env": "node scripts/sync-env.mjs",
+    "renew-ssl": "node scripts/renew-ssl.mjs"
+  }
+}

@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "main.cpp"
+        "exhaust_synth.cpp"
+        "voice_stream.cpp"
+        "bt_a2dp_tx.cpp"
+        "atom_io.cpp"
+    INCLUDE_DIRS
+        "."
+        "../../car-firmware/main"
+    REQUIRES
+        driver
+        esp_wifi
+        esp_event
+        esp_netif
+        esp_timer
+        nvs_flash
+        bt
+)

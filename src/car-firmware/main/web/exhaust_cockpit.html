@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>陈小歌 · 四大天王 24-bit 无损立体声战斗排气</title>
+<style>
+  :root {
+    --bg: #07080b;
+    --panel: #11131a;
+    --border: #232736;
+    --accent: #ff2e2e;
+    --text: #f4f6fb;
+    --muted: #8a92a6;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body {
+    margin: 0; padding: 14px; background: radial-gradient(circle at 50% 0%, #220b0f 0%, var(--bg) 62%);
+    color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 840px; display: flex; flex-direction: column; gap: 12px; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 99px;
+    background: rgba(255, 46, 46, .20); border: 1px solid rgba(255, 46, 46, .52); color: #ff9c9c;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #555; box-shadow: 0 0 8px #555; }
+  .dot.ok { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+  .dot.combat { background: var(--accent); box-shadow: 0 0 14px var(--accent); animation: blink .8s infinite; }
+  @keyframes blink { 50% { opacity: .45; } }
+  .status-txt { font-size: 13px; color: var(--muted); }
+  .audio-btn {
+    width: 100%; padding: 15px; border-radius: 14px; border: none; font-size: 17px; font-weight: 700;
+    cursor: pointer; background: linear-gradient(135deg, #ff2e2e, #ff7a00); color: #fff;
+    box-shadow: 0 6px 24px rgba(255, 46, 46, .38); transition: transform .1s;
+  }
+  .audio-btn.armed { background: linear-gradient(135deg, #16a34a, #0d9488); box-shadow: 0 4px 16px rgba(22,163,74,.28); }
+  .audio-btn:active { transform: scale(.985); }
+  .dash {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  }
+  .metric { text-align: center; }
+  .metric .lbl { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+  .metric .val { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .gear-box {
+    width: 78px; height: 78px; border-radius: 16px; background: #090b10; border: 2px solid var(--accent);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 0 18px rgba(255,46,46,.25);
+  }
+  .gear-box .g { font-size: 38px; font-weight: 900; color: #fff; line-height: 1; }
+  .gear-box .gl { font-size: 10px; color: var(--accent); letter-spacing: 1.5px; }
+  .rpm-bar-bg {
+    grid-column: 1 / -1; height: 16px; border-radius: 99px; background: #090b10;
+    overflow: hidden; border: 1px solid #222634;
+  }
+  .rpm-bar {
+    height: 100%; width: 12%; border-radius: 99px;
+    background: linear-gradient(90deg, #f59e0b 0%, #ff5500 65%, #ff1e42 100%);
+    transition: width 35ms linear;
+  }
+  .profiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 640px) { .profiles { grid-template-columns: repeat(4, 1fr); } }
+  .pcard {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px;
+    cursor: pointer; transition: all .15s; text-align: left;
+  }
+  .pcard.active {
+    border-color: var(--accent); background: linear-gradient(160deg, #281015, #12131a);
+    box-shadow: 0 0 18px rgba(255,46,46,.28);
+  }
+  .pcard .name { font-weight: 700; font-size: 14px; color: #fff; }
+  .pcard .desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+  .controls { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+  .pedal {
+    padding: 26px 16px; border-radius: 16px; border: 2px solid #ff4500;
+    background: linear-gradient(180deg, #2d1212, #160a0d); color: #fff;
+    font-size: 20px; font-weight: 800; letter-spacing: 1px; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1); touch-action: none;
+  }
+  .pedal.pressed {
+    background: linear-gradient(180deg, #ff2e2e, #b91c1c); transform: scale(.98);
+    box-shadow: 0 0 30px rgba(255,46,46,.65);
+  }
+  .side-btns { display: flex; flex-direction: column; gap: 8px; }
+  .btn {
+    flex: 1; padding: 11px 10px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:active { background: #222638; }
+  .btn.red { border-color: #7f1d1d; color: #fca5a5; }
+  .bar-row {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px;
+  }
+  .bar-row input[type=range] { flex: 1; min-width: 110px; accent-color: var(--accent); }
+  .foot { font-size: 11px; color: var(--muted); text-align: center; opacity: .85; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">
+      <span id="dot" class="dot"></span>⚡ 陈小歌 · 战斗模式无损声浪
+      <span id="engineBadge" class="badge">四车全 24-bit 44.1kHz 无损立体声</span>
+    </div>
+    <div id="statusTxt" class="status-txt">本地试听模式</div>
+  </div>
+
+  <button id="audioBtn" class="audio-btn">🔊 点我点火！解锁四车 24-bit 无损立体声引擎</button>
+
+  <div class="dash">
+    <div class="metric">
+      <div class="lbl">VIRTUAL RPM</div>
+      <div id="rpmVal" class="val">1050</div>
+    </div>
+    <div class="gear-box">
+      <div class="gl">GEAR</div>
+      <div id="gearVal" class="g">1</div>
+    </div>
+    <div class="metric">
+      <div class="lbl">LONG G-FORCE</div>
+      <div id="gVal" class="val">+0.00G</div>
+    </div>
+    <div class="rpm-bar-bg"><div id="rpmBar" class="rpm-bar"></div></div>
+  </div>
+
+  <div class="profiles" id="profiles">
+    <div class="pcard active" data-id="0">
+      <div class="name">🏎️ 法拉利 812 GTS</div>
+      <div class="desc">24-bit 无损立体声 · 9段 V12 8900转</div>
+    </div>
+    <div class="pcard" data-id="1">
+      <div class="name">🏁 保时捷 911 GT3</div>
+      <div class="desc">24-bit 无损立体声 · 8段水平对置 9000转</div>
+    </div>
+    <div class="pcard" data-id="2">
+      <div class="name">🦁 奔驰 AMG C63 / GT V8</div>
+      <div class="desc">24-bit 无损立体声 · 7段 V8 + 机关枪放炮</div>
+    </div>
+    <div class="pcard" data-id="3">
+      <div class="name">🔥 大众高尔夫 R (天蝎排气)</div>
+      <div class="desc">24-bit 无损立体声 · 7段 EA888 + DSG放炮</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="pedalBtn" class="pedal">🦶 按住地板油（松开收油/回火）</button>
+    <div class="side-btns">
+      <button id="startBtn" class="btn">🔑 重新冷启动轰鸣</button>
+      <button id="combatBtn" class="btn red">⚡ 切换战斗模式</button>
+      <button id="popBtn" class="btn">💥 手动回火放炮</button>
+      <button id="tareBtn" class="btn">🎯 IMU 校零 / 反转</button>
+    </div>
+  </div>
+
+  <div class="bar-row">
+    <span>🔊 主音量</span>
+    <input id="volSlider" type="range" min="0" max="100" value="88">
+    <span id="volTxt">88%</span>
+    <span>🎛️ 低音浑厚度</span>
+    <input id="bassSlider" type="range" min="0" max="16" value="7">
+    <span id="bassTxt">+7dB</span>
+  </div>
+  <div class="foot">Hi-Fi 无损母带架构：四大名车全部采用原生 44.1kHz 24-bit 立体声 FLAC 多段实车转速母带 + 32-bit Float 混音（18.5kHz 全频泛音无衰减）</div>
+</div>
+
+<!-- 24-bit 44.1kHz Stereo Lossless FLAC Multi-Band Dyno Banks (All 4 All-Star Cars!) + Turbo BOV aux -->
+<script src="ferrari812_bank.js"></script>
+<script src="gt3_bank.js"></script>
+<script src="amgv8_bank.js"></script>
+<script src="golfr_bank.js"></script>
+<script src="exhaust_samples.js"></script>
+<script>
+function base64ToArrayBuffer(b64) {
+  const raw = atob(b64);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes.buffer;
+}
+
+const CAR_SPECS = [
+  { // 0: Ferrari 812 GTS — True 9-Band 24-bit 44.1kHz Stereo Lossless FLAC Dyno Bank (band[0] = 1050 RPM)
+    name: '法拉利 812 GTS', idle: 1050, redline: 8900, dynoBankKey: 'f812',
+    auxKey: null, bovKey: null, popCount: 2, upshiftPop: 0.65,
+    bassFreq: 90, presenceFreq: 1650, presenceGain: 1.8,
+    offLoadCutoff: 3400, onLoadCutoff: 18500, drive: 1.04
+  },
+  { // 1: Porsche 911 GT3 (992 4.0L NA Flat-6 + Akrapovic) — True 8-Band 24-bit 44.1kHz Stereo Lossless FLAC Dyno Bank (band[0] = 1320 RPM)
+    name: '保时捷 911 GT3', idle: 1320, redline: 9000, dynoBankKey: 'gt3',
+    auxKey: null, bovKey: null, popCount: 1, upshiftPop: 0.70,
+    bassFreq: 95, presenceFreq: 2100, presenceGain: 2.2,
+    offLoadCutoff: 3600, onLoadCutoff: 18500, drive: 1.04
+  },
+  { // 2: Mercedes-AMG C63 / GT V8 — True 7-Band 24-bit 44.1kHz Stereo Lossless FLAC Bank + AMG Cannon Pops (band[0] = 1100 RPM)
+    name: '奔驰 AMG C63 / GT V8', idle: 1100, redline: 7000, dynoBankKey: 'amgv8',
+    auxKey: null, bovKey: null, popCount: 3, upshiftPop: 0.85,
+    bassFreq: 78, presenceFreq: 420, presenceGain: 2.6,
+    offLoadCutoff: 2400, onLoadCutoff: 17500, drive: 1.08
+  },
+  { // 3: VW Golf R (EA888 2.0T Akrapovic) — True 7-Band 24-bit 44.1kHz Stereo Lossless FLAC Bank + DSG Pop & Bang (band[0] = 1110 RPM)
+    name: '大众高尔夫 R (天蝎排气)', idle: 1110, redline: 6800, dynoBankKey: 'golfr',
+    auxKey: 'turbo_whistle', auxGain: 0.13, auxRateMin: 0.90, auxRateMax: 2.35, bovKey: 'wastegate',
+    popCount: 4, upshiftPop: 0.90,
+    bassFreq: 85, presenceFreq: 1100, presenceGain: 2.0,
+    offLoadCutoff: 2600, onLoadCutoff: 18000, drive: 1.06
+  }
+];
+
+class ForzaDynoEngine {
+  constructor() {
+    this.ctx = null;
+    this.armed = false;
+    this.profileIdx = 0;
+    this._volume = 0.88;
+    this.bassDb = 7;
+
+    // Multi-band 24-bit Stereo FLAC banks: { f812: {...}, gt3: {...}, amgv8: {...}, golfr: {...} }
+    this.dynoBanks = {};
+    // Legacy V8 + turbo aux sample buffers
+    this.v8Bufs = {};
+    this.idleSrc = null; this.idleLoopGain = null;
+    this.revSrc = null;  this.revLoopGain = null;
+    this.auxSrc = null;  this.auxLoopGain = null;
+
+    this.curActive = false;
+    this.curRpm = CAR_SPECS[0].idle;
+    this.curThr = 0;
+    this.lastKnockTime = 0;
+
+    // Cold-start state machine:
+    // - 'off'      : Engine not yet started or stopped; loop bands run normally once active.
+    // - 'crank'    : Starter motor & initial cold-start bark playing solo via startBus (all loop & aux gains = 0).
+    // - 'handover' : Last ~0.35s of start sample [tHand, startT0 + startDur]; start sample equal-power fades out
+    //                while multi-band loops equal-power fade in at high idle (idle * 1.4) with open exhaust valve.
+    // - 'run'      : Start sample finished; within 3s of tHand, high idle (tau = 1.5s) & open valve (tau = 1.2s)
+    //                decay smoothly back to warm idle unless aborted early by throttle input.
+    this.startPhase = 'off';
+    this.startSrc = null;
+    this.startGain = null;
+    this.startT0 = 0;
+    this.startDur = 0;
+    this.startHandT = 0;
+    this.lastStartCallAt = -10;
+    this.highIdleActive = false;
+    this.pendingIgnition = false;
+    this.onHandover = null;
+
+    // Precomputed 128-point equal-power cosine fade-out curve (0.85 -> 0.0) for cold-start handover
+    const curveLen = 128;
+    this.startPeakAmp = 0.85;
+    this.fadeOutCurve = new Float32Array(curveLen);
+    for (let i = 0; i < curveLen; i++) {
+      this.fadeOutCurve[i] = this.startPeakAmp * Math.cos((i / (curveLen - 1)) * Math.PI * 0.5);
+    }
+  }
+
+  cancelParam(param, now) {
+    if (typeof param.cancelAndHoldAtTime === 'function') {
+      param.cancelAndHoldAtTime(now);
+    } else {
+      const v = param.value;
+      param.cancelScheduledValues(0);
+      param.setValueAtTime(v, now);
+    }
+  }
+
+  get volume() {
+    return this._volume;
+  }
+
+  set volume(vol) {
+    this._volume = Math.max(0, Math.min(2, Number(vol) || 0));
+    if (this.startBus && this.ctx) {
+      this.startBus.gain.setTargetAtTime(this._volume, this.ctx.currentTime, 0.015);
+    }
+  }
+
+  decodeSigned8(entry) {
+    const bin = atob(entry.b);
+    const buf = this.ctx.createBuffer(1, bin.length, entry.r || 22050);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < bin.length; i++) {
+      let v = bin.charCodeAt(i);
+      if (v >= 128) v -= 256;
+      ch[i] = v / 128.0;
+    }
+    return buf;
+  }
+
+  makeWarmCurve(drive) {
+    const n = 2048, c = new Float32Array(n);
+    const norm = Math.tanh(drive);
+    for (let i = 0; i < n; i++) c[i] = Math.tanh(((i * 2) / n - 1) * drive) / norm;
+    return c;
+  }
+
+  makeExhaustRoomIR() {
+    const sr = this.ctx.sampleRate, len = Math.floor(sr * 0.11);
+    const buf = this.ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = buf.getChannelData(c);
+      let lp = 0;
+      for (let i = 0; i < len; i++) {
+        const raw = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.6);
+        lp += (raw - lp) * 0.18;
+        d[i] = lp * (i < 48 ? 0.0 : 0.32);
+      }
+      d[0] = 1.0;
+    }
+    return buf;
+  }
+
+  init() {
+    if (this.ctx) {
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      this.armed = true;
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    this.ctx = new AC();
+
+    // Decode turbo / aux 8-bit packs synchronously
+    if (window.REAL_ENGINE_PACK) {
+      for (const [k, v] of Object.entries(window.REAL_ENGINE_PACK)) {
+        this.v8Bufs[k] = this.decodeSigned8(v);
+      }
+    }
+
+    // Master audiophile stereo exhaust chain (32-bit Float internal)
+    this.mixBus = this.ctx.createGain();
+    this.mixBus.gain.value = 1.0;
+
+    this.shaper = this.ctx.createWaveShaper();
+    this.shaper.oversample = '2x';
+
+    this.bassShelf = this.ctx.createBiquadFilter();
+    this.bassShelf.type = 'lowshelf';
+    this.bassShelf.frequency.value = 90;
+    this.bassShelf.gain.value = this.bassDb;
+
+    this.presence = this.ctx.createBiquadFilter();
+    this.presence.type = 'peaking';
+    this.presence.Q.value = 1.1;
+
+    this.valveLp = this.ctx.createBiquadFilter();
+    this.valveLp.type = 'lowpass';
+    this.valveLp.frequency.value = 4500;
+    this.valveLp.Q.value = 0.60;
+
+    this.dryGain = this.ctx.createGain(); this.dryGain.gain.value = 0.94;
+    this.convolver = this.ctx.createConvolver(); this.convolver.buffer = this.makeExhaustRoomIR();
+    this.wetGain = this.ctx.createGain(); this.wetGain.gain.value = 0.12;
+    this.masterGain = this.ctx.createGain(); this.masterGain.gain.value = 0.0001;
+
+    // Dedicated cold-start bus: bypasses bassShelf, valveLp, and masterGain; feeds directly into brickwall limiter.
+    // Volume is applied once here on startBus (per-roar envelope node stays normalized).
+    this.startBus = this.ctx.createGain();
+    this.startBus.gain.value = this.volume;
+
+    // Final brickwall output limiter preventing clipping even at 100% volume + +16dB bass boost
+    this.limiter = this.ctx.createDynamicsCompressor();
+    this.limiter.threshold.value = -3;
+    this.limiter.knee.value = 0;
+    this.limiter.ratio.value = 20;
+    this.limiter.attack.value = 0.002;
+    this.limiter.release.value = 0.12;
+
+    this.mixBus.connect(this.shaper);
+    this.shaper.connect(this.bassShelf);
+    this.bassShelf.connect(this.presence);
+    this.presence.connect(this.valveLp);
+    this.valveLp.connect(this.dryGain);
+    this.valveLp.connect(this.convolver);
+    this.convolver.connect(this.wetGain);
+    this.dryGain.connect(this.masterGain);
+    this.wetGain.connect(this.masterGain);
+    this.masterGain.connect(this.limiter);
+    this.startBus.connect(this.limiter);
+    this.limiter.connect(this.ctx.destination);
+
+    // Layer / aux modulation gains
+    this.idleGain = this.ctx.createGain(); this.idleGain.gain.value = 0;
+    this.revGain  = this.ctx.createGain(); this.revGain.gain.value = 0;
+    this.auxGain  = this.ctx.createGain(); this.auxGain.gain.value = 0;
+    this.idleGain.connect(this.mixBus);
+    this.revGain.connect(this.mixBus);
+    this.auxGain.connect(this.valveLp);
+
+    this.armed = true;
+
+    // Decode all 4 24-bit 44.1kHz Stereo Lossless FLAC Multi-Band Dyno Banks in parallel.
+    // Only trigger cold-start ignition on decode completion if pendingIgnition was requested by user/WS action.
+    const decodeFlacBank = (key, bk, targetProfileIdx) => {
+      if (!bk || bk.fmt !== 'flac') return;
+      Promise.all([
+        this.ctx.decodeAudioData(base64ToArrayBuffer(bk.start)),
+        this.ctx.decodeAudioData(base64ToArrayBuffer(bk.pop)),
+        ...bk.bands.map(b => this.ctx.decodeAudioData(base64ToArrayBuffer(b.d)))
+      ]).then(([startBuf, popBuf, ...bandBufs]) => {
+        this.dynoBanks[key] = {
+          bits: bk.bits, sr: bk.sr, startBuf, popBuf,
+          bands: bk.bands.map((b, idx) => ({ rpm: b.rpm, buf: bandBufs[idx], src: null, gain: null }))
+        };
+        if (this.profileIdx === targetProfileIdx) {
+          const shouldIgnite = this.pendingIgnition;
+          this.pendingIgnition = false;
+          this.loadProfile(targetProfileIdx, shouldIgnite);
+        }
+      }).catch(err => console.error(`FLAC decode error (${key}):`, err));
+    };
+    decodeFlacBank('f812', window.FERRARI812_BANK, 0);
+    decodeFlacBank('gt3', window.GT3_BANK, 1);
+    decodeFlacBank('amgv8', window.AMGV8_BANK, 2);
+    decodeFlacBank('golfr', window.GOLFR_BANK, 3);
+    if (!CAR_SPECS[this.profileIdx].dynoBankKey) {
+      const shouldIgnite = this.pendingIgnition;
+      this.pendingIgnition = false;
+      this.loadProfile(this.profileIdx, shouldIgnite);
+    }
+    setInterval(() => this.tickV8Knock(), 26);
+  }
+
+  fadeOutLoopPair(oldSrc, oldGain, now) {
+    if (!oldSrc && !oldGain) return;
+    if (oldGain) {
+      try {
+        this.cancelParam(oldGain.gain, now);
+        // tau = 0.010s -> 98.2% faded out at 40ms, -52dB by 60ms stop()
+        oldGain.gain.setTargetAtTime(0.0, now, 0.010);
+      } catch (_) {}
+    }
+    if (oldSrc) {
+      const cleanup = () => {
+        try { oldSrc.disconnect(); } catch (_) {}
+        if (oldGain) { try { oldGain.disconnect(); } catch (_) {} }
+      };
+      oldSrc.onended = cleanup;
+      try { oldSrc.stop(now + 0.06); } catch (_) { cleanup(); }
+      setTimeout(cleanup, 120);
+    } else if (oldGain) {
+      setTimeout(() => { try { oldGain.disconnect(); } catch (_) {} }, 90);
+    }
+  }
+
+  stopAllLoops() {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    for (const bk of Object.values(this.dynoBanks)) {
+      if (!bk) continue;
+      bk.bands.forEach(b => {
+        const oldSrc = b.src, oldGain = b.gain;
+        b.src = null; b.gain = null;
+        this.fadeOutLoopPair(oldSrc, oldGain, now);
+      });
+    }
+    this.fadeOutLoopPair(this.idleSrc, this.idleLoopGain, now);
+    this.fadeOutLoopPair(this.revSrc, this.revLoopGain, now);
+    this.fadeOutLoopPair(this.auxSrc, this.auxLoopGain, now);
+    this.idleSrc = this.revSrc = this.auxSrc = null;
+    this.idleLoopGain = this.revLoopGain = this.auxLoopGain = null;
+  }
+
+  keepLoopsSilent(now, immediate = false) {
+    const sp = CAR_SPECS[this.profileIdx] || CAR_SPECS[0];
+    const dyno = sp.dynoBankKey ? this.dynoBanks[sp.dynoBankKey] : null;
+    const silenceParam = (param) => {
+      if (immediate) {
+        this.cancelParam(param, now);
+        param.setTargetAtTime(0.0, now, 0.005);
+      } else {
+        param.setTargetAtTime(0.0, now, 0.010);
+      }
+    };
+    if (dyno) {
+      for (let i = 0; i < dyno.bands.length; i++) {
+        if (dyno.bands[i].gain) silenceParam(dyno.bands[i].gain.gain);
+      }
+    }
+    if (this.auxGain)  silenceParam(this.auxGain.gain);
+    if (this.idleGain) silenceParam(this.idleGain.gain);
+    if (this.revGain)  silenceParam(this.revGain.gain);
+  }
+
+  abortStartRoar() {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    this.pendingIgnition = false;
+    this.highIdleActive = false;
+    this.startPhase = 'off';
+    const prevSrc = this.startSrc, prevGain = this.startGain;
+    this.startSrc = null; this.startGain = null;
+    if (prevSrc && prevGain) {
+      try {
+        this.cancelParam(prevGain.gain, now);
+        prevGain.gain.linearRampToValueAtTime(0.0, now + 0.04);
+        prevSrc.stop(now + 0.045);
+        setTimeout(() => { try { prevSrc.disconnect(); prevGain.disconnect(); } catch (_) {} }, 90);
+      } catch (_) {}
+    }
+  }
+
+  abortHighIdle() {
+    this.highIdleActive = false;
+    if (this.startPhase === 'handover') {
+      this.startPhase = 'run';
+    }
+  }
+
+  getHighIdleRpm(sp) {
+    if (!this.ctx || !this.highIdleActive || this.startHandT <= 0) return sp.idle;
+    if (this.startPhase !== 'handover' && this.startPhase !== 'run') return sp.idle;
+    const dtHand = this.ctx.currentTime - this.startHandT;
+    if (dtHand < 0) return sp.idle * 1.4;
+    if (dtHand >= 3.0) {
+      this.highIdleActive = false;
+      return sp.idle;
+    }
+    let flare = (sp.idle * 0.4) * Math.exp(-dtHand / 1.5);
+    if (dtHand > 2.2) {
+      flare *= 0.5 * (1.0 + Math.cos(((dtHand - 2.2) / 0.8) * Math.PI));
+    }
+    return sp.idle + flare;
+  }
+
+  advanceStartPhase(now, sp) {
+    if (this.startPhase === 'crank' && now >= this.startHandT) {
+      this.startPhase = 'handover';
+      this.curRpm = sp.idle * 1.4;
+      if (this.onHandover) this.onHandover(this.curRpm);
+    }
+    if (this.startPhase === 'handover' && now >= this.startT0 + this.startDur) {
+      this.startPhase = 'run';
+    }
+  }
+
+  loadProfile(idx, playIgnition = true) {
+    const switchedCar = (idx !== this.profileIdx);
+    this.profileIdx = idx;
+    if (!this.ctx) {
+      if (playIgnition) this.pendingIgnition = true;
+      return;
+    }
+    const sp = CAR_SPECS[idx] || CAR_SPECS[0];
+    const dyno = sp.dynoBankKey ? this.dynoBanks[sp.dynoBankKey] : null;
+
+    // If FLAC bank is still decoding asynchronously, wait until decodeFlacBank resolves
+    if (sp.dynoBankKey && !dyno) {
+      this.stopAllLoops();
+      if (playIgnition) this.pendingIgnition = true;
+      return;
+    }
+
+    this.stopAllLoops();
+
+    this.shaper.curve = this.makeWarmCurve(sp.drive);
+    this.bassShelf.frequency.value = sp.bassFreq;
+    this.bassShelf.gain.value = this.bassDb;
+    this.presence.frequency.value = sp.presenceFreq;
+    this.presence.gain.value = sp.presenceGain;
+
+    const badge = document.getElementById('engineBadge');
+    if (badge) {
+      badge.textContent = dyno ? `${dyno.bits}-bit ${(dyno.sr/1000).toFixed(1)}kHz 无损立体声 FLAC` : '22kHz 实车采样';
+    }
+
+    if (dyno) {
+      // Spawn all stereo dyno loops simultaneously with initial gain 0 (no premature idle under starter!)
+      dyno.bands.forEach((b) => {
+        const src = this.ctx.createBufferSource();
+        src.buffer = b.buf;
+        src.loop = true;
+        const g = this.ctx.createGain();
+        g.gain.value = 0.0;
+        src.connect(g);
+        g.connect(this.mixBus);
+        src.start();
+        b.src = src;
+        b.gain = g;
+      });
+      if (sp.auxKey && this.v8Bufs[sp.auxKey]) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.v8Bufs[sp.auxKey];
+        src.loop = true;
+        const g = this.ctx.createGain();
+        g.gain.value = 1.0;
+        this.auxGain.gain.value = 0.0;
+        src.connect(g);
+        g.connect(this.auxGain);
+        src.start();
+        this.auxSrc = src;
+        this.auxLoopGain = g;
+      }
+    } else if (!sp.dynoBankKey) {
+      if (this.v8Bufs[sp.idleKey]) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.v8Bufs[sp.idleKey];
+        src.loop = true;
+        const g = this.ctx.createGain();
+        g.gain.value = 1.0;
+        this.idleGain.gain.value = 0.0;
+        src.connect(g);
+        g.connect(this.idleGain);
+        src.start();
+        this.idleSrc = src;
+        this.idleLoopGain = g;
+      }
+      if (this.v8Bufs[sp.revKey]) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.v8Bufs[sp.revKey];
+        src.loop = true;
+        const g = this.ctx.createGain();
+        g.gain.value = 1.0;
+        this.revGain.gain.value = 0.0;
+        src.connect(g);
+        g.connect(this.revGain);
+        src.start();
+        this.revSrc = src;
+        this.revLoopGain = g;
+      }
+      if (sp.auxKey && this.v8Bufs[sp.auxKey]) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.v8Bufs[sp.auxKey];
+        src.loop = true;
+        const g = this.ctx.createGain();
+        g.gain.value = 1.0;
+        this.auxGain.gain.value = 0.0;
+        src.connect(g);
+        g.connect(this.auxGain);
+        src.start();
+        this.auxSrc = src;
+        this.auxLoopGain = g;
+      }
+    }
+
+    if (playIgnition) {
+      this.playStartRoar(switchedCar);
+    } else {
+      this.startPhase = 'run';
+      this.highIdleActive = false;
+    }
+  }
+
+  playStartRoar(forceOnSwitch = false) {
+    if (!this.ctx || !this.armed) {
+      this.pendingIgnition = true;
+      return;
+    }
+    const sp = CAR_SPECS[this.profileIdx] || CAR_SPECS[0];
+    const dyno = sp.dynoBankKey ? this.dynoBanks[sp.dynoBankKey] : null;
+    const buf = dyno ? dyno.startBuf : this.v8Bufs[sp.startKey];
+    if (!buf) {
+      // Bank still decoding: defer so it plays once upon decode completion
+      this.pendingIgnition = true;
+      return;
+    }
+    this.pendingIgnition = false;
+
+    const now = this.ctx.currentTime;
+    // 1.2s debounce against duplicate clicks / WS echo (bypassed only when switching to a different car)
+    if (!forceOnSwitch && (now - this.lastStartCallAt) < 1.2) return;
+    this.lastStartCallAt = now;
+
+    // Sync startBus volume (volume is multiplied strictly once on startBus)
+    this.startBus.gain.setValueAtTime(this.volume, now);
+
+    // If a previous startSrc is still playing, fade it out over 40ms and stop it before starting the new one
+    let startAt = now;
+    const prevSrc = this.startSrc, prevGain = this.startGain;
+    this.startSrc = null;
+    this.startGain = null;
+    if (prevSrc && prevGain) {
+      try {
+        this.cancelParam(prevGain.gain, now);
+        prevGain.gain.linearRampToValueAtTime(0.0, now + 0.04);
+        prevSrc.stop(now + 0.042);
+        setTimeout(() => { try { prevSrc.disconnect(); prevGain.disconnect(); } catch (_) {} }, 90);
+        startAt = now + 0.04;
+      } catch (_) {}
+    }
+
+    // Enter 'crank': zero all loop & aux gains (never duck masterGain!), open valve & pre-stage masterGain
+    this.startDur = buf.duration;
+    this.startT0 = startAt;
+    this.startHandT = startAt + Math.max(0.3, this.startDur - 0.35);
+    const fadeDur = Math.max(0.05, Math.min(0.35, (this.startT0 + this.startDur) - this.startHandT));
+    this.startPhase = 'crank';
+    this.highIdleActive = true;
+    this.curRpm = sp.idle;
+
+    this.keepLoopsSilent(now, true);
+    this.valveLp.frequency.setTargetAtTime(sp.onLoadCutoff, now, 0.015);
+    this.masterGain.gain.setTargetAtTime(0.58 * this.volume, now, 0.025);
+
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(this.startPeakAmp, startAt);
+    g.gain.setValueCurveAtTime(this.fadeOutCurve, this.startHandT, fadeDur);
+    src.connect(g);
+    g.connect(this.startBus);
+
+    src.onended = () => {
+      if (this.startSrc === src) {
+        this.startSrc = null;
+        this.startGain = null;
+      }
+      try { src.disconnect(); g.disconnect(); } catch (_) {}
+    };
+    src.start(startAt);
+    src.stop(startAt + this.startDur + 0.02);
+
+    this.startSrc = src;
+    this.startGain = g;
+  }
+
+  tickV8Knock() {
+    if (!this.ctx || !this.armed || !this.curActive || this.startPhase === 'crank' || this.curThr < 0.14) return;
+    const sp = CAR_SPECS[this.profileIdx] || CAR_SPECS[0];
+    if (sp.dynoBankKey || !sp.knockKey) return;
+    const buf = this.v8Bufs[sp.knockKey];
+    if (!buf) return;
+    const now = this.ctx.currentTime;
+    const interval = Math.max(0.032, 1.0 / Math.max(8, (this.curRpm / 120.0) * 2.0));
+    if (now - this.lastKnockTime < interval) return;
+    this.lastKnockTime = now;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = 0.96 + Math.random() * 0.08;
+    const g = this.ctx.createGain();
+    const rn = Math.max(0, Math.min(1, (this.curRpm - sp.idle) / (sp.redline - sp.idle)));
+    g.gain.value = sp.knockGain * this.curThr * (0.35 + 0.65 * rn);
+    src.connect(g); g.connect(this.mixBus); src.start(now);
+  }
+
+  update(active, rpm, throttle, events) {
+    const wasActive = this.curActive;
+    this.curActive = active; this.curRpm = rpm; this.curThr = throttle;
+    if (!this.armed || !this.ctx) return;
+
+    const now = this.ctx.currentTime;
+    const sp = CAR_SPECS[this.profileIdx] || CAR_SPECS[0];
+
+    if (!active) {
+      if (wasActive) this.abortStartRoar();
+      this.masterGain.gain.setTargetAtTime(0.0001, now, 0.09);
+      return;
+    }
+
+    // Process ignition event first so we enter 'crank' before touching any loop gains
+    if (events & 1) this.playStartRoar();
+
+    // Advance 'crank' -> 'handover' -> 'run'
+    this.advanceStartPhase(now, sp);
+
+    // 'crank' stage: keep all loop bands & aux at 0 and return immediately without altering start sound
+    if (this.startPhase === 'crank') {
+      this.keepLoopsSilent(now, false);
+      this.masterGain.gain.setTargetAtTime(0.58 * this.volume, now, 0.035);
+      return;
+    }
+
+    // If throttle is pressed during 'handover' (e.g. WS telemetry), end high-idle decay early
+    if (this.startPhase === 'handover' && throttle > 0.15) {
+      this.abortHighIdle();
+    }
+
+    // Compute effective virtual RPM: max(external rpm, high-idle exponential decay) for 3s after tHand
+    const dtHand = now - this.startHandT;
+    const rpmEff = Math.max(rpm, this.getHighIdleRpm(sp));
+    this.curRpm = rpmEff;
+
+    // Complementary equal-power fade-in during the 0.35s handover crossfade window
+    let handoverGain = 1.0;
+    if (this.startHandT > 0 && now >= this.startHandT && now < this.startT0 + this.startDur) {
+      const handDur = Math.max(0.05, (this.startT0 + this.startDur) - this.startHandT);
+      const uHand = Math.max(0, Math.min(1, dtHand / handDur));
+      handoverGain = Math.sin(uHand * Math.PI * 0.5);
+    }
+
+    const rpmNorm = Math.max(0, Math.min(1, (rpmEff - sp.idle) / (sp.redline - sp.idle)));
+    const dyno = sp.dynoBankKey ? this.dynoBanks[sp.dynoBankKey] : null;
+
+    if (dyno) {
+      // === TRUE MULTI-BAND FORZA / FMOD 24-BIT STEREO FLAC DYNO CROSSFADE ===
+      const bands = dyno.bands;
+      let bi = 0;
+      while (bi < bands.length - 2 && rpmEff > bands[bi + 1].rpm) bi++;
+      const b0 = bands[bi], b1 = bands[bi + 1];
+      const u = Math.max(0, Math.min(1, (rpmEff - b0.rpm) / Math.max(1, b1.rpm - b0.rpm)));
+      const w0 = Math.cos(u * Math.PI * 0.5);
+      const w1 = Math.sin(u * Math.PI * 0.5);
+      let flareBoost = 0.0;
+      if (this.highIdleActive && this.startHandT > 0 && dtHand >= 0 && dtHand < 3.0) {
+        flareBoost = 0.26 * Math.exp(-dtHand / 1.5);
+        if (dtHand > 2.2) flareBoost *= 0.5 * (1.0 + Math.cos(((dtHand - 2.2) / 0.8) * Math.PI));
+      }
+      const loadGain = (0.68 + flareBoost + 0.54 * throttle) * handoverGain;
+
+      for (let i = 0; i < bands.length; i++) {
+        const b = bands[i];
+        if (!b.src || !b.gain) continue;
+        if (i === bi) {
+          // Fallback lock: when rpmEff <= bands[0].rpm, fix band 0 playbackRate at 1.0 (zero pitch sag)
+          const rate = (i === 0 && rpmEff <= bands[0].rpm)
+            ? 1.0
+            : Math.max(0.72, Math.min(1.38, rpmEff / b.rpm));
+          b.src.playbackRate.setTargetAtTime(rate, now, 0.018);
+          b.gain.gain.setTargetAtTime(w0 * loadGain, now, 0.022);
+        } else if (i === bi + 1) {
+          const rate = Math.max(0.72, Math.min(1.38, rpmEff / b.rpm));
+          b.src.playbackRate.setTargetAtTime(rate, now, 0.018);
+          b.gain.gain.setTargetAtTime(w1 * loadGain, now, 0.022);
+        } else {
+          b.gain.gain.setTargetAtTime(0.0, now, 0.03);
+        }
+      }
+
+      if (this.auxSrc && sp.auxKey) {
+        this.auxSrc.playbackRate.setTargetAtTime(sp.auxRateMin + (sp.auxRateMax - sp.auxRateMin) * rpmNorm, now, 0.04);
+        this.auxGain.gain.setTargetAtTime(sp.auxGain * (0.08 + 0.92 * throttle) * (0.20 + 0.80 * rpmNorm) * handoverGain, now, 0.05);
+      } else {
+        this.auxGain.gain.setTargetAtTime(0.0, now, 0.05);
+      }
+
+      let valveFc = sp.offLoadCutoff + (sp.onLoadCutoff - sp.offLoadCutoff) * Math.min(1, throttle * 0.72 + rpmNorm * 0.35);
+      if (this.startHandT > 0 && dtHand >= 0 && dtHand < 3.0) {
+        // Cold-start open exhaust valve: exponential decay from onLoadCutoff to normal valveFc (tau = 1.2s)
+        let vDecay = Math.exp(-dtHand / 1.2);
+        if (dtHand > 2.4) {
+          vDecay *= 0.5 * (1.0 + Math.cos(((dtHand - 2.4) / 0.6) * Math.PI));
+        }
+        valveFc = valveFc + (sp.onLoadCutoff - valveFc) * vDecay;
+      }
+      this.valveLp.frequency.setTargetAtTime(valveFc, now, 0.04);
+
+      // Compensate extreme low-shelf boost (> +7dB up to +16dB) before the -3dB brickwall limiter
+      const bassHeadroom = 1.0 / (1.0 + Math.max(0, this.bassDb - 7) * 0.045);
+      const outVol = (0.58 + throttle * 0.34 + rpmNorm * 0.22) * this.volume * bassHeadroom;
+      this.masterGain.gain.setTargetAtTime(outVol, now, 0.035);
+    } else if (!sp.dynoBankKey) {
+      // Legacy 2-layer sample playback fallback
+      const pitchCurve = Math.pow(rpmNorm, sp.pitchExp || 0.86);
+      if (this.idleSrc) this.idleSrc.playbackRate.setTargetAtTime(sp.idleRateMin + (sp.idleRateMax - sp.idleRateMin) * pitchCurve, now, 0.025);
+      if (this.revSrc)  this.revSrc.playbackRate.setTargetAtTime(sp.revRateMin + (sp.revRateMax - sp.revRateMin) * pitchCurve, now, 0.025);
+      const mixPos = Math.max(0, Math.min(1, (rpmNorm + throttle * 0.25 - sp.revMixStart) / (sp.revMixFull - sp.revMixStart)));
+      this.idleGain.gain.setTargetAtTime(Math.cos(mixPos * Math.PI * 0.5) * (0.62 + 0.58 * throttle) * handoverGain, now, 0.03);
+      this.revGain.gain.setTargetAtTime(Math.sin(mixPos * Math.PI * 0.5) * (0.72 + 0.65 * throttle) * handoverGain, now, 0.03);
+      if (this.auxSrc && sp.auxKey) {
+        this.auxSrc.playbackRate.setTargetAtTime(sp.auxRateMin + (sp.auxRateMax - sp.auxRateMin) * rpmNorm, now, 0.04);
+        this.auxGain.gain.setTargetAtTime(sp.auxGain * (0.12 + 0.88 * throttle) * (0.25 + 0.75 * rpmNorm) * handoverGain, now, 0.05);
+      } else {
+        this.auxGain.gain.setTargetAtTime(0.0, now, 0.05);
+      }
+      let valveFc = sp.offLoadCutoff + (sp.onLoadCutoff - sp.offLoadCutoff) * Math.min(1, rpmNorm * 0.65 + throttle * 0.45);
+      if (this.startHandT > 0 && dtHand >= 0 && dtHand < 3.0) {
+        let vDecay = Math.exp(-dtHand / 1.2);
+        if (dtHand > 2.4) {
+          vDecay *= 0.5 * (1.0 + Math.cos(((dtHand - 2.4) / 0.6) * Math.PI));
+        }
+        valveFc = valveFc + (sp.onLoadCutoff - valveFc) * vDecay;
+      }
+      this.valveLp.frequency.setTargetAtTime(valveFc, now, 0.04);
+      this.masterGain.gain.setTargetAtTime((0.48 + throttle * 0.34 + rpmNorm * 0.28) * this.volume, now, 0.035);
+    }
+
+    if (events & 2) this.triggerUpshift();
+    if (events & 4) this.triggerBackfire(sp.popCount || 2);
+    if (events & 8) this.triggerWastegate();
+  }
+
+  triggerUpshift() {
+    if (!this.ctx || !this.armed) return;
+    const now = this.ctx.currentTime;
+    const sp = CAR_SPECS[this.profileIdx] || CAR_SPECS[0];
+    // Crisp 65ms DCT / PDK / DSG ignition-cut snap + exhaust bark!
+    this.cancelParam(this.masterGain.gain, now);
+    this.masterGain.gain.setValueAtTime(this.volume * 0.14, now);
+    this.masterGain.gain.linearRampToValueAtTime(this.volume * 1.0, now + 0.072);
+    this.triggerBackfire(1, sp.upshiftPop || 0.70);
+  }
+
+  triggerBackfire(count = 2, strength = 0.85) {
+    if (!this.ctx || !this.armed) return;
+    const now = this.ctx.currentTime;
+    const sp = CAR_SPECS[this.profileIdx] || CAR_SPECS[0];
+    const dyno = sp.dynoBankKey ? this.dynoBanks[sp.dynoBankKey] : null;
+    const popBuf = dyno ? dyno.popBuf : this.v8Bufs['trackhawk_knock'];
+    if (!popBuf) return;
+    for (let k = 0; k < count; k++) {
+      const t0 = now + k * (0.078 + Math.random() * 0.065);
+      const src = this.ctx.createBufferSource();
+      src.buffer = popBuf;
+      src.playbackRate.value = dyno ? (0.86 + Math.random() * 0.26) : (0.55 + Math.random() * 0.35);
+      const g = this.ctx.createGain();
+      // masterGain already scales by this.volume; compensate extreme bassShelf boost so pops never clip
+      const popHeadroom = 1.0 / (1.0 + Math.max(0, this.bassDb - 7) * 0.06);
+      g.gain.setValueAtTime(1.05 * strength * (1 - k * 0.16) * popHeadroom, t0);
+      g.gain.exponentialRampToValueAtTime(0.01, t0 + 0.18);
+      src.connect(g); g.connect(this.bassShelf); src.start(t0);
+    }
+  }
+
+  triggerWastegate() {
+    if (!this.ctx || !this.armed) return;
+    const buf = this.v8Bufs['wastegate'];
+    if (!buf) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf; src.playbackRate.value = 1.15;
+    const g = this.ctx.createGain(); g.gain.value = 0.65 * this.volume;
+    src.connect(g); g.connect(this.masterGain); src.start(this.ctx.currentTime);
+  }
+}
+
+const audio = new ForzaDynoEngine();
+let ws = null, wsConnected = false;
+let state = {
+  active: false, profile: 0, gear: 1,
+  rpm: CAR_SPECS[0].idle, redline: CAR_SPECS[0].redline,
+  thr: 0, g: 0
+};
+let pedalHeld = false, localPrevThr = 0, localPeakHoldMs = 0, localShiftCooldownMs = 0;
+
+audio.onHandover = (handoverRpm) => {
+  if (!wsConnected) {
+    state.rpm = handoverRpm;
+    renderDash();
+  }
+};
+
+function armAudioUi() {
+  const b = document.getElementById('audioBtn');
+  if (!b) return;
+  b.classList.add('armed');
+  const sp = CAR_SPECS[state.profile] || CAR_SPECS[0];
+  b.textContent = `✅ ${sp.name} 已点火！（按住下方地板油拉到 ${sp.redline} 转）`;
+}
+
+function sendWs(obj) { if (ws && wsConnected && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+
+function isLanWsHost() {
+  if (location.protocol === 'file:') return false;
+  const h = (location.hostname || '').toLowerCase();
+  if (!h) return false;
+  if (h === 'localhost' || h === '127.0.0.1' || h.endsWith('.local')) return true;
+  if (/^192\.168\./.test(h) || /^10\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h)) return true;
+  return false;
+}
+
+function connectWs() {
+  if (!isLanWsHost()) {
+    if (location.protocol !== 'file:') {
+      const st = document.getElementById('statusTxt');
+      if (st) st.textContent = '云端无损试听模式';
+    }
+    return;
+  }
+  const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+  ws = new WebSocket(proto + location.host + '/ws/exhaust');
+  ws.onopen = () => { wsConnected = true; document.getElementById('statusTxt').textContent = '已直连陈小歌 (' + location.host + ')'; updateDot(); };
+  ws.onclose = () => { wsConnected = false; document.getElementById('statusTxt').textContent = '连接断开，重连中...'; updateDot(); setTimeout(connectWs, 1500); };
+  ws.onmessage = (ev) => {
+    try {
+      const d = JSON.parse(ev.data);
+      state.active = !!d.a;
+      let events = d.ev || 0;
+      if (typeof d.p === 'number' && d.p !== state.profile) {
+        // Firmware-initiated profile switch: ignite at most once, and clear ev & 1 so update() won't double-play
+        const shouldIgnite = state.active || !!(events & 1);
+        setProfileUi(d.p, false, shouldIgnite);
+        if (shouldIgnite) events &= ~1;
+      }
+      const sp = CAR_SPECS[state.profile] || CAR_SPECS[0];
+      state.gear = d.gr || 1;
+      state.rpm = d.rpm || sp.idle;
+      state.redline = d.rl || sp.redline;
+      state.thr = (d.thr || 0) / 100.0;
+      state.g = (d.g || 0) / 1000.0;
+      renderDash();
+      audio.update(state.active, state.rpm, state.thr, events);
+    } catch (_) {}
+  };
+}
+
+function updateDot() {
+  document.getElementById('dot').className = 'dot ' + (state.active ? 'combat' : (wsConnected ? 'ok' : ''));
+}
+
+function renderDash() {
+  document.getElementById('rpmVal').textContent = Math.round(state.rpm);
+  document.getElementById('gearVal').textContent = state.gear;
+  document.getElementById('gVal').textContent = (state.g >= 0 ? '+' : '') + state.g.toFixed(2) + 'G';
+  document.getElementById('rpmBar').style.width = Math.max(4, Math.min(100, (state.rpm / state.redline) * 100)).toFixed(1) + '%';
+  document.getElementById('combatBtn').textContent = state.active ? '🛑 退出战斗模式' : '⚡ 进入战斗模式';
+  updateDot();
+}
+
+function setProfileUi(idx, notifyK151 = true, playIgnition = true) {
+  const sp = CAR_SPECS[idx] || CAR_SPECS[0];
+  const sameCardAlreadyRunning = (idx === state.profile && audio.armed && state.active && !!(sp.dynoBankKey ? audio.dynoBanks[sp.dynoBankKey] : true));
+  state.profile = idx;
+  state.redline = sp.redline;
+  if (!wsConnected) {
+    state.gear = 1;
+    state.rpm = sp.idle;
+    state.thr = 0;
+    state.g = 0;
+    localPeakHoldMs = 0;
+  }
+  if (sameCardAlreadyRunning) {
+    if (playIgnition) audio.playStartRoar(false);
+  } else {
+    audio.loadProfile(idx, playIgnition);
+  }
+  document.querySelectorAll('.pcard').forEach(el => el.classList.toggle('active', Number(el.dataset.id) === idx));
+  if (audio.armed) armAudioUi();
+  renderDash();
+  if (notifyK151) sendWs({ cmd: 'profile', val: idx });
+}
+
+const GEAR_LOAD_SCALE = [1.00, 0.68, 0.48, 0.35, 0.26, 0.20];
+const GEAR_DROP_RATIO = [0.64, 0.69, 0.73, 0.77, 0.80, 0.80];
+
+setInterval(() => {
+  if (wsConnected) { if (pedalHeld) sendWs({ cmd: 'gas', val: 92 }); return; }
+  const sp = CAR_SPECS[state.profile] || CAR_SPECS[0];
+  if (!state.active) {
+    state.rpm = sp.idle;
+    state.thr = 0;
+    state.g = 0;
+    audio.update(false, sp.idle, 0, 0);
+    return;
+  }
+
+  if (audio.ctx) audio.advanceStartPhase(audio.ctx.currentTime, sp);
+
+  // Stage 'crank': ignore gas pedal while starter motor is cranking
+  if (audio.startPhase === 'crank') {
+    state.thr = 0;
+    state.rpm = sp.idle;
+    state.gear = 1;
+    state.g = 0;
+    localPrevThr = 0;
+    localPeakHoldMs = 0;
+    renderDash();
+    audio.update(true, state.rpm, 0, 0);
+    return;
+  }
+
+  // Pressing throttle in 'handover' ends high-idle decay early and enters normal driving immediately
+  if (audio.startPhase === 'handover' && pedalHeld) {
+    audio.abortHighIdle();
+  }
+
+  const dt = 0.035;
+  state.thr += ((pedalHeld ? 1.0 : 0.0) - state.thr) * (pedalHeld ? 0.22 : 0.18);
+  if (localShiftCooldownMs > 0) localShiftCooldownMs -= 35;
+
+  let ev = 0;
+  const gIdx = Math.max(0, Math.min(5, state.gear - 1));
+  if (state.thr > 0.08) {
+    if (audio.highIdleActive && pedalHeld) audio.abortHighIdle();
+    const rn = Math.max(0, Math.min(1, (state.rpm - sp.idle) / (sp.redline - sp.idle)));
+    const topDrag = (rn > 0.82) ? Math.max(0.32, 1.0 - (rn - 0.82) * 2.4) : 1.0;
+    const climb = (sp.redline - sp.idle) * 0.42 * state.thr * GEAR_LOAD_SCALE[gIdx] * topDrag;
+    state.rpm = Math.min(sp.redline, state.rpm + climb * dt);
+    state.g = (0.62 - gIdx * 0.06) * state.thr;
+    if (state.rpm >= sp.redline * 0.99 && state.gear < 6 && localShiftCooldownMs <= 0) {
+      localPeakHoldMs += 35;
+      state.rpm = sp.redline - (localPeakHoldMs % 70 < 35 ? 90 : 0);
+      if (localPeakHoldMs >= 360) {
+        state.rpm = sp.redline * GEAR_DROP_RATIO[gIdx];
+        state.gear++; localPeakHoldMs = 0; localShiftCooldownMs = 1200; ev |= 2;
+      }
+    } else localPeakHoldMs = 0;
+  } else {
+    localPeakHoldMs = 0;
+    const highIdleFloor = audio.getHighIdleRpm(sp);
+    if (highIdleFloor > sp.idle) {
+      state.rpm = highIdleFloor;
+      state.g = 0;
+    } else {
+      state.rpm = Math.max(sp.idle, state.rpm - (sp.redline - sp.idle) * 0.34 * dt);
+      state.g = -0.16 * (state.rpm > sp.idle + 500 ? 1 : 0);
+    }
+    if (localPrevThr > 0.45 && state.rpm > sp.redline * 0.45) {
+      ev |= 4; if (state.profile === 3) ev |= 8;
+    }
+    if (state.gear > 1 && state.rpm < sp.idle + (sp.redline - sp.idle) * 0.24) state.gear--;
+  }
+  localPrevThr = state.thr;
+  renderDash();
+  audio.update(true, state.rpm, state.thr, ev);
+}, 35);
+
+document.getElementById('audioBtn').onclick = () => {
+  const wasArmed = audio.armed;
+  const wasActive = state.active;
+  audio.init();
+  armAudioUi();
+  if (!wsConnected && !state.active) { state.active = true; renderDash(); }
+  if (!wasArmed || (!wsConnected && !wasActive)) {
+    audio.playStartRoar(false);
+  }
+};
+document.querySelectorAll('.pcard').forEach(el => {
+  el.onclick = () => {
+    audio.init();
+    if (!wsConnected) state.active = true;
+    setProfileUi(Number(el.dataset.id), true, true);
+  };
+});
+document.getElementById('startBtn').onclick = () => {
+  audio.init();
+  armAudioUi();
+  if (!wsConnected && !state.active) { state.active = true; renderDash(); }
+  audio.playStartRoar(false);
+};
+const pedalBtn = document.getElementById('pedalBtn');
+const pressPedal = (e) => {
+  e.preventDefault();
+  audio.init();
+  armAudioUi();
+  pedalHeld = true;
+  pedalBtn.classList.add('pressed');
+  if (!wsConnected && !state.active) { state.active = true; renderDash(); }
+  sendWs({ cmd: 'gas', val: 92 });
+};
+const releasePedal = (e) => { e.preventDefault(); if (!pedalHeld) return; pedalHeld = false; pedalBtn.classList.remove('pressed'); sendWs({ cmd: 'gas', val: 0 }); };
+pedalBtn.addEventListener('pointerdown', pressPedal);
+window.addEventListener('pointerup', releasePedal);
+window.addEventListener('pointercancel', releasePedal);
+document.getElementById('combatBtn').onclick = () => {
+  audio.init();
+  armAudioUi();
+  if (wsConnected) sendWs({ cmd: state.active ? 'exit' : 'combat' });
+  else { state.active = !state.active; if (state.active) audio.playStartRoar(false); renderDash(); }
+};
+document.getElementById('popBtn').onclick = () => {
+  audio.init();
+  armAudioUi();
+  if (wsConnected) sendWs({ cmd: 'pop' });
+  else { audio.triggerBackfire(3, 1.0); if (state.profile === 3) audio.triggerWastegate(); }
+};
+let tareClicks = 0;
+document.getElementById('tareBtn').onclick = () => { tareClicks++; sendWs({ cmd: (tareClicks % 2 === 1) ? 'tare' : 'flip_axis' }); };
+document.getElementById('volSlider').oninput = (e) => {
+  audio.volume = Number(e.target.value) / 100.0;
+  document.getElementById('volTxt').textContent = e.target.value + '%';
+};
+document.getElementById('bassSlider').oninput = (e) => {
+  audio.bassDb = Number(e.target.value);
+  if (audio.bassShelf) audio.bassShelf.gain.value = audio.bassDb;
+  document.getElementById('bassTxt').textContent = '+' + e.target.value + 'dB';
+};
+
+renderDash();
+connectWs();
+</script>
+</body>
+</html>
